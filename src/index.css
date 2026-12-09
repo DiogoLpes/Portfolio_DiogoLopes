@@ -1,0 +1,228 @@
+/* ───────────────────────── Design tokens ───────────────────────── */
+:root {
+  color-scheme: dark;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #0b0d12;
+  --surface: #141823;
+  --surface-hover: #1a1f2d;
+  --border: #232a3a;
+  --border-strong: #34405a;
+  --text: #e9ecf3;
+  --muted: #9aa3b8;
+
+  --accent: #4fe3c1;
+  --accent-strong: #7ff0d6;
+  --accent-ink: #04211b;
+  --accent-soft: rgb(79 227 193 / 0.12);
+  --glow: rgb(79 227 193 / 0.13);
+  --glow-2: rgb(91 156 255 / 0.08);
+
+  --tok-kw: #c792ea;
+  --tok-var: #82aaff;
+  --tok-key: #4fe3c1;
+  --tok-str: #f2cf86;
+  --tok-punc: #7c869c;
+
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -22px rgb(0 0 0 / 0.7);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --header-h: 68px;
+  --container: 1120px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --surface-hover: #f2f4f9;
+  --border: #e1e5ee;
+  --border-strong: #c9d0df;
+  --text: #12151c;
+  --muted: #566077;
+
+  --accent: #087565;
+  --accent-strong: #06604f;
+  --accent-ink: #ffffff;
+  --accent-soft: rgb(8 117 101 / 0.09);
+  --glow: rgb(8 117 101 / 0.1);
+  --glow-2: rgb(37 99 235 / 0.06);
+
+  --tok-kw: #7c3aed;
+  --tok-var: #2563eb;
+  --tok-key: #087565;
+  --tok-str: #b45309;
+  --tok-punc: #6b7490;
+
+  --shadow: 0 1px 2px rgb(18 21 28 / 0.04), 0 18px 36px -24px rgb(18 21 28 / 0.28);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ambient glow behind the page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 38rem at 88% -8%, var(--glow), transparent 62%),
+    radial-gradient(48rem 34rem at -8% 24%, var(--glow-2), transparent 62%);
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+.container {
+  width: min(100% - 2.5rem, var(--container));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 80ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .rise {
+    animation: none;
+  }
+}
