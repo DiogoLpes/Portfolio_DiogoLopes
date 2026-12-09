@@ -36,8 +36,15 @@ src/
 
 ## Deploying
 
-The build uses a relative base (`base: './'`), so the `dist/` folder works on any static host:
-GitHub Pages, Vercel, Netlify, Cloudflare Pages…
+Live site: **https://diogolpes.github.io/Portfolio_DiogoLopes/**
+
+Every push to `main` triggers the workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
+which lints, builds and publishes `dist/` to the `gh-pages` branch (served by GitHub Pages).
+It can also be run manually from the repository's **Actions** tab.
+The `gh-pages` branch is generated automatically — don't edit it by hand.
+
+The build uses a relative base (`base: './'`), so the `dist/` folder also works on any other static host:
+Vercel, Netlify, Cloudflare Pages…
 
 ## Tech
 
