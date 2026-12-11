@@ -119,6 +119,13 @@ export default function Hero() {
         </div>
 
         <div className="hero-visual rise" style={{ '--i': 3 }}>
+          <img
+            className="hero-photo"
+            src={`${import.meta.env.BASE_URL}diogo.jpg`}
+            alt="Portrait of Diogo Lopes"
+            width="640"
+            height="854"
+          />
           <CodeCard />
         </div>
       </div>
